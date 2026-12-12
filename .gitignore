@@ -1,0 +1,31 @@
+# Interpreter, build and test outputs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.neat-tests-*/
+.coverage
+htmlcov/
+
+# Local settings, credentials and application state
+.env
+.env.*
+!.env.example
+.neat-keeper/
+config.yaml
+*.sqlite
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+*.log
+watch.lock
+tray.lock
+.DS_Store
+Thumbs.db
+*.lnk

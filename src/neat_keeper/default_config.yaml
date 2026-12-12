@@ -1,0 +1,29 @@
+# @Desktop and @Downloads follow Windows Known Folder redirection.
+# Custom paths can be absolute, ~/relative, or relative to this config file.
+watch_dirs: ["@Desktop", "@Downloads"]
+categories:
+  Documents: [.pdf, .txt, .md, .doc, .docx, .xls, .xlsx, .ppt, .pptx, .csv]
+  Images: [.jpg, .jpeg, .png, .gif, .webp, .heic, .svg]
+  Media: [.mp3, .wav, .m4a, .mp4, .mov, .mkv]
+  Installers: [.dmg, .exe, .msi, .pkg]
+  Archives: [.zip, .7z, .tar, .tar.gz, .tgz, .rar]
+installers: [.dmg, .exe, .msi, .pkg, .zip]
+cache_names: [node_modules, __pycache__, target, build, dist]
+expiry_days: 30
+stable_seconds: 5
+sweep_seconds: 3600
+ignore_paths: ["~/.ssh", "~/.gnupg"]
+# Shell-style patterns matched against individual path components.
+ignore_names: [".venv", ".Trash*", "*.crdownload", "*.part", "*.download", "~$*"]
+
+# Empty connection settings keep AI offline. OPENAI_API_KEY can supply api_key.
+smart_rename:
+  enabled: true
+  ai: {base_url: "", api_key: "", model: "", timeout_seconds: 2.0}
+
+system_clean:
+  # "auto" uses this platform's tool cache roots. A mapping can override them.
+  global_cache_dirs: auto
+  temp_dirs: auto
+  messenger_dirs: []
+  messenger_min_bytes: 104857600

@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neat-keeper"
+version = "0.3.0"
+description = "Preview, organize and clean local files on Windows and macOS"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+    "typer>=0.12.5,<1",
+    "rich>=13.7,<16",
+    "PyYAML>=6.0.1,<7",
+    "Send2Trash>=1.8.3,<3",
+    "pywin32>=306; sys_platform == 'win32'",
+    "watchdog>=4,<7",
+    "textual>=3,<9",
+    "pywebview>=6.2,<7; sys_platform == 'win32' or sys_platform == 'darwin'",
+    "pystray>=0.19.5,<1",
+    "Pillow>=10,<14",
+    "pypdf>=5,<8",
+    "httpx>=0.27,<1",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+neat-keeper = "neat_keeper.cli:app"
+
+[project.gui-scripts]
+neat-keeper-tray = "neat_keeper.tray:main"
+neat-keeper-gui = "neat_keeper.gui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+neat_keeper = ["default_config.yaml", "desktop_assets/*.html", "desktop_assets/*.css", "desktop_assets/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

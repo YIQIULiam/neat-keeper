@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>neat-keeper</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="icon-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></symbol>
+      <symbol id="i-radar" viewBox="0 0 24 24"><path d="M20.3 8a9 9 0 1 1-4.4-4.3M16.7 9.6a5.3 5.3 0 1 1-3-2.6M12 12l7.8-7.8"/><circle cx="12" cy="12" r="1.1"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12.5" height="12.5" rx="2.7"/><path d="M15.9 5.2a2.7 2.7 0 0 0-2.6-2H5.9a2.7 2.7 0 0 0-2.7 2.7v7.4a2.7 2.7 0 0 0 2.2 2.6"/></symbol>
+      <symbol id="i-clean" viewBox="0 0 24 24"><path d="m4 17.9 8.2-8.2 3.6 3.6-8.2 8.1a1.5 1.5 0 0 1-2.1 0L4 20a1.5 1.5 0 0 1 0-2.1ZM10.3 11.6l3.5 3.5M17.8 2.1l.8 2.6 2.6.8-2.6.8-.8 2.6-.8-2.6-2.6-.8 2.6-.8.8-2.6ZM5.4 4v4.1M3.4 6h4.1M18.5 16v3.5m-1.7-1.8h3.5"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h5m4 0h7M4 12h11m4 0h1M4 18h2m4 0h10"/><circle cx="11" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.7 14.2A7.6 7.6 0 0 1 9.8 4.3 8.4 8.4 0 1 0 19.7 14.2Z"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M7.5 3.5v4m9-4v4M3.8 10.2h16.4"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.4 9.5a7.6 7.6 0 1 0 .1 5.2M19.7 4.6v5H15"/></symbol>
+      <symbol id="i-drive" viewBox="0 0 24 24"><path d="m4.4 7.8-2 8.7a2.2 2.2 0 0 0 2.1 2.8h15a2.2 2.2 0 0 0 2.1-2.8l-2-8.7A2.4 2.4 0 0 0 17.3 6H6.7a2.4 2.4 0 0 0-2.3 1.8Z"/><path d="M3 14h18m-4.8 2.8h1.5"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13.2 2.8-8.7 11h6.6l-.9 7.4 9.3-12h-6.9z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M6.5 4.9a.9.9 0 0 1 1.4-.8l12 7.1a.9.9 0 0 1 0 1.6l-12 7.1a.9.9 0 0 1-1.4-.8z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 6.8V12l3.5 2.3"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M4.1 9.3a8.2 8.2 0 1 1-.2 5.3M3.1 4.7v4.9H8M12 7.4v4.9l3.2 2"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3.5h7l4.9 5v10A2.2 2.2 0 0 1 16.7 21H7a2.2 2.2 0 0 1-2.2-2.2v-13A2.2 2.2 0 0 1 7 3.5Z"/><path d="M13.5 4v5h4.8m-10 4.2H15m-6.7 3.4h5"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.3" y="4.3" width="17.4" height="15.4" rx="2.6"/><circle cx="8.6" cy="9.1" r="1.3"/><path d="m4.7 17.5 4.6-4.7 2.6 2.6 4.3-5.3 4.3 5.4"/></symbol>
+      <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3.8" y="3.8" width="16.4" height="16.4" rx="2.4"/><path d="M4.5 8.8h15m-9.2.2v10.5m-5.6-5.8h14.8"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2.5 2.5 0 0 1 2.5-2.5h4l2.3 2.7h6.7A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5Z"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9.2 4.9 4.8 9.3l4.4 4.4m-4.4-4.4h8.8a5.5 5.5 0 0 1 0 11h-2.9"/></symbol>
+      <symbol id="i-inbox" viewBox="0 0 24 24"><path d="m3.1 14.2 3.4-8a2 2 0 0 1 1.8-1.1h7.4a2 2 0 0 1 1.8 1.1l3.4 8v3.3a2.2 2.2 0 0 1-2.2 2.2H5.3a2.2 2.2 0 0 1-2.2-2.2z"/><path d="M3.4 14h4.5l1.9 2.2h4.4l1.9-2.2h4.5"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9.2 5.9 6.1 6.1-6.1 6.1"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="6.2"/><path d="m15.2 15.2 4.9 4.9"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3.8 6.9h16.4M9.1 6.8V4.9c0-.8.6-1.5 1.5-1.5h2.8c.9 0 1.5.7 1.5 1.5v1.9m-9.1.3.9 12.3c.1 1 .8 1.6 1.6 1.6h7.4c.8 0 1.5-.6 1.6-1.6L18.2 7M10 10.8v6.7m4-6.7v6.7"/></symbol>
+      <symbol id="i-tick" viewBox="0 0 24 24"><path d="m4.7 12.4 4.6 4.6 10-10"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.6 6.6 10.8 10.8m0-10.8L6.6 17.4"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2.9 7.1 3.2v5.3c0 4.4-3.1 7.8-7.1 9.7-4-1.9-7.1-5.3-7.1-9.7V6.1z"/><path d="m8.8 11.8 2.2 2.2 4.4-4.4"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M13.4 4.3h6.4v6.4m-.4-6L10 14m-.6-8.2H6.5a2.1 2.1 0 0 0-2.1 2.1v9.5a2.1 2.1 0 0 0 2.1 2.1H16a2.1 2.1 0 0 0 2.1-2.1v-2.9"/></symbol>
+    </defs>
+  </svg>
+  <div class="shell">
+    <aside class="sidebar" aria-label="主导航">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none">
+          <path d="M8 14.1 20 8l12 6.1-12 6.2z" fill="#fff" fill-opacity=".97"/><path d="m8 19.6 12 6.2 12-6.2m-24 5.6 12 6.1 12-6.1" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg></div>
+        <span>neat-keeper</span>
+      </div>
+      <nav class="nav-list">
+        <div class="nav-group"><span class="nav-label">工作区</span>
+          <button type="button" class="nav-item active" data-nav="overview" aria-label="工作台" aria-current="page"><svg class="icon"><use href="#i-grid"/></svg><span>工作台</span></button>
+        </div>
+        <div class="nav-group"><span class="nav-label">清理工具</span>
+          <button type="button" class="nav-item" data-nav="large" aria-label="大文件雷达"><svg class="icon"><use href="#i-radar"/></svg><span>大文件雷达</span></button>
+          <button type="button" class="nav-item" data-nav="dedup" aria-label="重复文件"><svg class="icon"><use href="#i-copy"/></svg><span>重复文件</span></button>
+          <button type="button" class="nav-item" data-nav="dev-system" aria-label="深度清理"><svg class="icon"><use href="#i-clean"/></svg><span>深度清理</span></button>
+        </div>
+        <div class="nav-group"><span class="nav-label">偏好设置</span>
+          <button type="button" class="nav-item" data-nav="config" aria-label="规则配置"><svg class="icon"><use href="#i-sliders"/></svg><span>规则配置</span></button>
+        </div>
+      </nav>
+      <div class="sidebar-bottom">
+        <button id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="深色外观">
+          <svg class="icon"><use href="#i-moon"/></svg><span class="theme-caption">深色外观</span><span class="switch-track" aria-hidden="true"></span>
+        </button>
+      </div>
+    </aside>
+    <main class="workspace">
+      <div class="workspace-inner">
+        <header class="page-head">
+          <h1 id="page-title">工作台</h1>
+          <div class="head-tools">
+            <span class="date"><svg class="icon"><use href="#i-calendar"/></svg><span id="today-date"></span></span>
+            <button type="button" class="icon-button" id="refresh-overview" title="刷新工作台" aria-label="刷新工作台"><svg class="icon"><use href="#i-refresh"/></svg></button>
+          </div>
+        </header>
+        <section data-page="overview" class="page dashboard" aria-label="工作台">
+          <div class="bento-top">
+            <article class="glass hero">
+              <div class="hero-content">
+                <span class="status-pill"><span class="watch-light" data-watch-light></span><span id="watch-state">读取状态中</span></span>
+                <h2>自动归档</h2>
+                <p>按分类规则整理监听目录中的文件。</p>
+                <button id="watch-toggle" class="button primary" type="button">启动监听</button>
+              </div>
+              <svg class="folder-art" viewBox="0 0 270 208" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="f-back" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#A7F2FF"/><stop offset=".36" stop-color="#65C4FF"/><stop offset="1" stop-color="#3B79E7"/></linearGradient>
+                  <linearGradient id="f-face" x1=".12" y1="0" x2=".85" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#A6E4FF" stop-opacity=".95"/><stop offset=".44" stop-color="#76B6FF" stop-opacity=".94"/><stop offset=".81" stop-color="#5299F3"/><stop offset="1" stop-color="#888BEB"/></linearGradient>
+                  <linearGradient id="f-fold" x1="0" y1="0" x2="1" y2=".4" gradientUnits="objectBoundingBox"><stop stop-color="#93CDFF"/><stop offset=".85" stop-color="#4A86DE"/><stop offset="1" stop-color="#6AA5F1"/></linearGradient>
+                  <linearGradient id="f-paper" x1="0" y1="0" x2=".6" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#DAE8FA"/></linearGradient>
+                  <linearGradient id="f-lip" x1="0" y1="0" x2=".35" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#F0FBFF"/><stop offset=".55" stop-color="#CCEFFF"/><stop offset="1" stop-color="#9BC6FF"/></linearGradient>
+                  <radialGradient id="f-glint" cx=".7" cy=".2" r=".8"><stop stop-color="#DBF4FF" stop-opacity=".7"/><stop offset="1" stop-color="#B5DCFF" stop-opacity="0"/></radialGradient>
+                  <filter id="f-shadow" x="-45%" y="-90%" width="200%" height="300%"><feGaussianBlur stdDeviation="7"/></filter>
+                </defs>
+                <ellipse cx="146" cy="177" rx="75" ry="9" fill="#4D89D8" opacity=".24" filter="url(#f-shadow)"/>
+                <g transform="rotate(-10 137 108)">
+                  <path d="M48 63a7 7 0 0 1 7-8h39c4 0 6 1 9 4l9 8h78c6 0 10 4 11 10l7 81c1 7-3 11-11 11H65c-6 0-10-4-11-10Z" fill="url(#f-back)" stroke="#8AD0FA" stroke-width="1.7"/>
+                  <path d="m60 76 15 74 119-3-8-74z" fill="#518DF0" opacity=".45"/>
+                  <g transform="rotate(-8 125 104)"><rect x="78" y="39" width="110" height="109" rx="5" fill="#C7C9F8" stroke="#B5BCEE" stroke-width="1.3"/><path d="M89 53h82" stroke="#E8EDFF" stroke-width="2.6" stroke-linecap="round"/></g>
+                  <g transform="rotate(4 142 99)"><rect x="85" y="37" width="107" height="110" rx="4.5" fill="url(#f-paper)" stroke="#C1D4EB" stroke-width="1.2"/><path d="M98 53h31" stroke="#A9C9ED" stroke-width="4" stroke-linecap="round"/><path d="M98 63h72m-72 8h51" stroke="#D4E0EF" stroke-width="3" stroke-linecap="round"/></g>
+                  <path d="m58 159 10-63c.9-5.4 4.6-8 10.3-8H210c5 0 7.4 3.7 6.2 8.2l-16.7 63.4c-1.5 5.7-6.3 9.4-12.4 9.4H66.4c-5.5 0-9.3-4-8.4-10Z" fill="url(#f-fold)"/>
+                  <path d="M61 158.8 72.2 96c.9-5 4.2-8 9.2-8h130c5.3 0 7.1 3.7 6 8.5l-15.3 63c-1.4 5.8-5.7 9.5-12.4 9.5H69.2c-5.4 0-9.4-4-8.2-10.2Z" fill="url(#f-face)" stroke="url(#f-lip)" stroke-width="1.7"/>
+                  <path d="M72.8 99.2c.9-6.2 2.7-9.2 9.2-9.2H210" stroke="#E2F7FF" stroke-opacity=".9" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+                  <path d="m74 109 135-17-7 27-133 23Z" fill="url(#f-glint)" opacity=".36"/>
+                  <g transform="translate(124 113) skewX(-12)" fill="none" stroke="#E1F3FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"><path d="m0 8 12-6 12 6-12 6z"/><path d="m0 13.7 12 6 12-6m-24 5.5 12 6 12-6"/></g>
+                </g>
+              </svg>
+              <div class="hero-stats">
+                <div><span>今日归档</span><strong id="today-count">—</strong><small>项</small></div>
+                <div><span>监听目录</span><strong id="watch-count">—</strong><small>个</small></div>
+                <span id="watch-mode" class="sr-only"></span>
+              </div>
+            </article>
+            <article class="glass disk-card">
+              <header class="card-heading"><span class="mini-icon"><svg class="icon"><use href="#i-drive"/></svg></span><h2>磁盘空间</h2></header>
+              <div class="disk-body">
+                <div id="disk-meter" class="disk-meter" role="meter" aria-label="磁盘使用率" aria-valuemin="0" aria-valuemax="100">
+                  <div><strong id="disk-percent">—</strong><span>已使用</span></div>
+                </div>
+                <dl class="disk-key">
+                  <div><dt><i class="key-dot used"></i>已使用</dt><dd id="disk-used">—</dd></div>
+                  <div><dt><i class="key-dot free"></i>可用空间</dt><dd id="disk-free">—</dd></div>
+                </dl>
+              </div>
+              <div class="disk-total"><span>总容量</span><strong id="disk-total">—</strong></div>
+            </article>
+          </div>
+          <section class="tools-section" aria-labelledby="tools-title">
+            <h2 id="tools-title" class="section-heading">清理工具</h2>
+            <div class="quick-grid">
+              <button type="button" data-nav="large" class="glass quick-card"><span class="tool-icon blue"><svg class="icon"><use href="#i-radar"/></svg></span><span class="quick-copy"><strong>大文件雷达</strong><small>定位占用空间的文件</small></span><svg class="icon chevron"><use href="#i-chevron"/></svg></button>
+              <button type="button" data-nav="dedup" class="glass quick-card"><span class="tool-icon purple"><svg class="icon"><use href="#i-copy"/></svg></span><span class="quick-copy"><strong>重复文件</strong><small>识别并整理重复副本</small></span><svg class="icon chevron"><use href="#i-chevron"/></svg></button>
+              <button type="button" data-nav="dev-system" class="glass quick-card"><span class="tool-icon teal"><svg class="icon"><use href="#i-clean"/></svg></span><span class="quick-copy"><strong>深度清理</strong><small>扫描开发与系统缓存</small></span><svg class="icon chevron"><use href="#i-chevron"/></svg></button>
+            </div>
+          </section>
+          <article class="glass activity-card">
+            <header class="card-heading"><span class="mini-icon"><svg class="icon"><use href="#i-history"/></svg></span><h2>最近操作</h2><button class="quiet-button" type="button" id="undo"><svg class="icon"><use href="#i-undo"/></svg>撤销上一批</button></header>
+            <ul id="activity-list" class="activity-list"><li class="empty-activity"><svg class="icon"><use href="#i-history"/></svg><strong>还没有操作记录</strong><small>归档或撤销后，记录会显示在这里。</small></li></ul>
+          </article>
+        </section>
+        <section data-page="review" class="page review-page" hidden aria-label="扫描与清理">
+          <article class="glass scan-card">
+            <div class="card-heading"><span class="mini-icon"><svg class="icon"><use href="#i-folder"/></svg></span><h2 id="review-title">扫描范围</h2></div>
+            <p id="review-description" class="secondary"></p>
+            <div class="path-row"><div class="path-input input-wrap"><svg class="icon"><use href="#i-folder"/></svg><input id="path-input" aria-label="扫描目录" placeholder="输入或选择目录" spellcheck="false"></div><button id="pick-dir" type="button" class="button neutral">选择目录</button><button id="scan" type="button" class="button primary"><svg class="icon"><use href="#i-search"/></svg>开始扫描</button></div>
+          </article>
+          <article class="glass results-card">
+            <div class="card-heading"><h2>扫描结果</h2><span id="review-status" role="status" class="result-status"></span></div>
+            <div class="results-toolbar"><label class="input-wrap"><svg class="icon"><use href="#i-search"/></svg><input id="filter" type="search" placeholder="筛选名称或路径" aria-label="筛选名称或路径"></label><select id="category" aria-label="筛选类别" hidden><option value="">全部类别</option></select><button class="quiet-button" type="button" id="select-visible">勾选当前结果</button></div>
+            <div class="table-scroll"><table id="review-table"><thead><tr><th scope="col" class="check-col">勾选</th><th scope="col">文件 / 位置</th><th scope="col" class="size">大小</th><th scope="col">类别 / 分组</th></tr></thead><tbody id="results"></tbody></table></div>
+            <div id="review-empty" class="review-empty"><span class="empty-icon"><svg class="icon"><use href="#i-search"/></svg></span><span data-label>选择目录后开始扫描</span></div>
+          </article>
+        </section>
+        <section data-page="config" class="page config-page" hidden aria-label="规则配置">
+          <article class="glass config-location"><div class="card-heading"><span class="mini-icon"><svg class="icon"><use href="#i-sliders"/></svg></span><h2>配置文件</h2></div><div class="config-file"><code id="config-path">—</code><button id="open-config" type="button" class="button neutral"><svg class="icon"><use href="#i-external"/></svg>打开配置文件</button></div></article>
+          <div class="config-grid">
+            <article class="glass config-card"><div class="card-heading"><span class="mini-icon"><svg class="icon"><use href="#i-folder"/></svg></span><h2>监听目录</h2></div><ul id="watch-dirs" class="path-list"></ul></article>
+            <article class="glass config-card"><div class="card-heading"><span class="mini-icon"><svg class="icon"><use href="#i-shield"/></svg></span><h2>忽略规则</h2></div><ul id="ignore-paths" class="path-list"></ul></article>
+          </div>
+          <article class="glass config-card"><div class="card-heading"><span class="mini-icon"><svg class="icon"><use href="#i-inbox"/></svg></span><h2>归档分类</h2></div><div id="config-rules"></div><div class="config-expiry"><span>过期天数</span><strong id="config-expiry">—</strong></div></article>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div id="selection-bar" class="selection-bar" hidden role="region" aria-label="勾选项目操作">
+    <span class="selection-tick"><svg class="icon"><use href="#i-tick"/></svg></span>
+    <span class="selection-summary">已勾选 <strong id="selection-count">0</strong> 项<span class="separator">·</span><strong id="selection-size">0 B</strong></span>
+    <button id="clear-selection" type="button" class="icon-button" aria-label="清空勾选" title="清空勾选"><svg class="icon"><use href="#i-x"/></svg></button>
+    <button id="review-selection" type="button" class="button danger"><svg class="icon"><use href="#i-trash"/></svg>预览回收</button>
+  </div>
+  <dialog id="decision" aria-labelledby="decision-title" aria-describedby="decision-details">
+    <div class="dialog-content"><h2 id="decision-title">确认操作</h2><div id="decision-details"></div><div class="dialog-buttons"><button id="decision-cancel" type="button" class="button neutral" autofocus>取消</button><button id="decision-preview" type="button" class="button neutral" hidden>预览</button><button id="decision-execute" type="button" class="button danger">确认</button></div></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
