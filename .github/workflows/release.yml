@@ -37,8 +37,11 @@ jobs:
 
           $spec = @'
           # -*- mode: python ; coding: utf-8 -*-
+          from pathlib import Path
           from PyInstaller.utils.hooks import collect_all, collect_data_files, collect_submodules
 
+          root = Path(SPECPATH).parent
+          src_dir = [str(root / "src")]
           datas = collect_data_files("neat_keeper")
           binaries = []
           hiddenimports = collect_submodules("pystray") + collect_submodules("textual") + collect_submodules("rich._unicode_data")
@@ -49,9 +52,9 @@ jobs:
               binaries += b
               hiddenimports += h
 
-          a_cli  = Analysis(["build/entry_cli.py"],  pathex=["src"], binaries=binaries, datas=datas, hiddenimports=hiddenimports)
-          a_gui  = Analysis(["build/entry_gui.py"],  pathex=["src"], binaries=binaries, datas=datas, hiddenimports=hiddenimports)
-          a_tray = Analysis(["build/entry_tray.py"], pathex=["src"], binaries=binaries, datas=datas, hiddenimports=hiddenimports)
+          a_cli  = Analysis([str(root / "build" / "entry_cli.py")],  pathex=src_dir, binaries=binaries, datas=datas, hiddenimports=hiddenimports)
+          a_gui  = Analysis([str(root / "build" / "entry_gui.py")],  pathex=src_dir, binaries=binaries, datas=datas, hiddenimports=hiddenimports)
+          a_tray = Analysis([str(root / "build" / "entry_tray.py")], pathex=src_dir, binaries=binaries, datas=datas, hiddenimports=hiddenimports)
           MERGE((a_cli, "neat-keeper", "neat-keeper"), (a_gui, "neat-keeper-gui", "neat-keeper-gui"), (a_tray, "neat-keeper-tray", "neat-keeper-tray"))
 
           pyz_cli  = PYZ(a_cli.pure)
