@@ -1,8 +1,26 @@
 # neat-keeper 0.3.0
 
+[![CI](https://github.com/YIQIULiam/neat-keeper/actions/workflows/ci.yml/badge.svg)](https://github.com/YIQIULiam/neat-keeper/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/YIQIULiam/neat-keeper?color=18825b)](https://github.com/YIQIULiam/neat-keeper/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg)](LICENSE)
+[![Platform: Windows | macOS](https://img.shields.io/badge/Platform-Windows_%7C_macOS-0078d4)](https://github.com/YIQIULiam/neat-keeper/releases)
+
+简体中文 | [English](README.en.md)
+
 适用于 Windows 和 macOS 的本地文件整理工具。可通过桌面窗口、终端面板或命令行预览分类归档、重复文件和过期缓存。清理操作送入系统回收站，归档和重命名支持按批次撤销。
 
+![neat-keeper 桌面工作台总览（演示数据）](docs/overview.png)
+
+![大文件雷达勾选与回收站预览浮栏（演示数据）](docs/review.png)
+
 ## Windows 30 秒上手指南
+
+**方式一：下载免安装版（推荐普通用户）**
+
+1. 前往 [**GitHub Releases**](https://github.com/YIQIULiam/neat-keeper/releases) 下载 `neat-keeper-v*-windows-x64.zip`，完整解压到任意目录（保留 `neat-keeper` 文件夹结构）。
+2. 双击 **`neat-keeper-gui.exe`** 直接打开桌面控制面板；需要后台常驻时双击 **`neat-keeper-tray.exe`**，全程无需安装 Python。
+
+**方式二：从源码安装**
 
 1. 安装 Python **3.10 或更高版本**。克隆本仓库，或在 GitHub 选择 **Code → Download ZIP**，完整解压到准备长期使用的文件夹。
 2. 双击 **`install.bat`**。看到安装成功的提示后，按任意键关闭。首次安装需要联网下载依赖，耗时取决于网络。

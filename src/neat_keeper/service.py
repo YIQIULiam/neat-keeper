@@ -164,15 +164,29 @@ def start_background(config: Config, *, execute: bool) -> int:
                 "INSERT INTO runs(token, phase) VALUES (?, 'launching')", (session,)
             )
     log_path = _control_path(config, "watch.log")
-    command = [
-        sys.executable,
-        "-m",
-        "neat_keeper",
-        "--config",
-        str(config.config_path),
-        "watch",
-        "--execute" if execute else "--dry-run",
-    ]
+    frozen_cli = (
+        Path(sys.executable).with_name("neat-keeper.exe")
+        if getattr(sys, "frozen", False)
+        else None
+    )
+    if frozen_cli is not None and frozen_cli.is_file():
+        command = [
+            str(frozen_cli),
+            "--config",
+            str(config.config_path),
+            "watch",
+            "--execute" if execute else "--dry-run",
+        ]
+    else:
+        command = [
+            sys.executable,
+            "-m",
+            "neat_keeper",
+            "--config",
+            str(config.config_path),
+            "watch",
+            "--execute" if execute else "--dry-run",
+        ]
     env = {
         **os.environ,
         "NEAT_KEEPER_WATCH_TOKEN": session,

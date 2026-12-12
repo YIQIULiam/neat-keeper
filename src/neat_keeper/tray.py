@@ -53,6 +53,11 @@ def open_path(path: Path) -> None:
 def open_desktop(config: Config) -> None:
     """Start the graphical window directly, keeping the tray event loop free."""
     python = Path(sys.executable).absolute()
+    if getattr(sys, "frozen", False):
+        gui_exe = python.with_name("neat-keeper-gui.exe")
+        if gui_exe.is_file():
+            subprocess.Popen([str(gui_exe), "--config", str(config.config_path)])
+            return
     if sys.platform == "win32":
         python = python.with_name("pythonw.exe")
     subprocess.Popen(
@@ -63,9 +68,15 @@ def open_desktop(config: Config) -> None:
 def open_panel(config: Config) -> None:
     """Launch an interactive terminal, preserving custom paths as single arguments."""
     python = Path(sys.executable).absolute()
-    if sys.platform == "win32":
-        python = python.with_name("python.exe")
-    argv = [str(python), "-m", "neat_keeper", "--config", str(config.config_path), "ui"]
+    frozen_cli = (
+        python.with_name("neat-keeper.exe") if getattr(sys, "frozen", False) else None
+    )
+    if frozen_cli is not None and frozen_cli.is_file():
+        argv = [str(frozen_cli), "--config", str(config.config_path), "ui"]
+    else:
+        if sys.platform == "win32":
+            python = python.with_name("python.exe")
+        argv = [str(python), "-m", "neat_keeper", "--config", str(config.config_path), "ui"]
     if sys.platform == "win32":
         subprocess.Popen(argv, creationflags=subprocess.CREATE_NEW_CONSOLE)
     elif sys.platform == "darwin":

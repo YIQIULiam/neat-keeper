@@ -38,6 +38,10 @@ def _command(config: Config, execute: bool) -> list[str]:
         if launcher.is_file() and os.access(launcher, os.X_OK):
             return [str(launcher), *options, *mode]
     if sys.platform == "win32":
+        if getattr(sys, "frozen", False):
+            frozen_tray = interpreter.with_name("neat-keeper-tray.exe")
+            if frozen_tray.is_file():
+                return [str(frozen_tray), *options, *mode]
         launcher = Path(sysconfig.get_path("scripts")) / "neat-keeper-tray.exe"
         if launcher.is_file():
             return [str(launcher), *options, *mode]

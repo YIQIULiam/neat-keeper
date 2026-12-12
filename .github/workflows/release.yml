@@ -1,0 +1,111 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows-release:
+    name: Build Windows x64 Portable Suite (GUI + Tray + CLI/TUI)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies and PyInstaller
+        run: python -m pip install ".[test]" "pyinstaller>=6.10,<7"
+
+      - name: Run test suite before packaging
+        run: python -m pytest -q
+
+      - name: Build neat-keeper portable multi-executable bundle
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force build | Out-Null
+          Set-Content -Path build\entry_cli.py  -Encoding UTF8 -Value "from neat_keeper.cli import app`napp()"
+          Set-Content -Path build\entry_gui.py  -Encoding UTF8 -Value "from neat_keeper.gui import main`nraise SystemExit(main())"
+          Set-Content -Path build\entry_tray.py -Encoding UTF8 -Value "from neat_keeper.tray import main`nmain()"
+
+          $spec = @'
+          # -*- mode: python ; coding: utf-8 -*-
+          from PyInstaller.utils.hooks import collect_all, collect_data_files, collect_submodules
+
+          datas = collect_data_files("neat_keeper")
+          binaries = []
+          hiddenimports = collect_submodules("pystray") + collect_submodules("textual") + collect_submodules("rich._unicode_data")
+
+          for pkg in ("webview", "textual"):
+              d, b, h = collect_all(pkg)
+              datas += d
+              binaries += b
+              hiddenimports += h
+
+          a_cli  = Analysis(["build/entry_cli.py"],  pathex=["src"], binaries=binaries, datas=datas, hiddenimports=hiddenimports)
+          a_gui  = Analysis(["build/entry_gui.py"],  pathex=["src"], binaries=binaries, datas=datas, hiddenimports=hiddenimports)
+          a_tray = Analysis(["build/entry_tray.py"], pathex=["src"], binaries=binaries, datas=datas, hiddenimports=hiddenimports)
+          MERGE((a_cli, "neat-keeper", "neat-keeper"), (a_gui, "neat-keeper-gui", "neat-keeper-gui"), (a_tray, "neat-keeper-tray", "neat-keeper-tray"))
+
+          pyz_cli  = PYZ(a_cli.pure)
+          exe_cli  = EXE(pyz_cli,  a_cli.scripts,  [], exclude_binaries=True, name="neat-keeper",      console=True)
+          pyz_gui  = PYZ(a_gui.pure)
+          exe_gui  = EXE(pyz_gui,  a_gui.scripts,  [], exclude_binaries=True, name="neat-keeper-gui",  console=False)
+          pyz_tray = PYZ(a_tray.pure)
+          exe_tray = EXE(pyz_tray, a_tray.scripts, [], exclude_binaries=True, name="neat-keeper-tray", console=False)
+
+          coll = COLLECT(
+              exe_cli,  a_cli.binaries,  a_cli.datas,
+              exe_gui,  a_gui.binaries,  a_gui.datas,
+              exe_tray, a_tray.binaries, a_tray.datas,
+              name="neat-keeper",
+          )
+          '@
+          Set-Content -Path build\neat-keeper.spec -Encoding UTF8 -Value $spec
+          python -m PyInstaller --noconfirm --clean --workpath build\pyinstaller build\neat-keeper.spec
+
+          # Smoke-test the built CLI executable
+          .\dist\neat-keeper\neat-keeper.exe --help | Out-Null
+          if ($LASTEXITCODE -ne 0) {
+            throw "Packaged neat-keeper.exe --help smoke check failed"
+          }
+          foreach ($bin in "neat-keeper.exe", "neat-keeper-gui.exe", "neat-keeper-tray.exe") {
+            if (!(Test-Path "dist\neat-keeper\$bin")) {
+              throw "Missing expected binary: $bin"
+            }
+          }
+
+          Copy-Item LICENSE, README.md, README.en.md -Destination "dist\neat-keeper\"
+          $tag = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME } else { "v0.3.0" }
+          New-Item -ItemType Directory -Force release_out | Out-Null
+          $zipName = "neat-keeper-$tag-windows-x64.zip"
+          Compress-Archive -Path "dist\neat-keeper" -DestinationPath "release_out\$zipName" -Force
+          $hash = (Get-FileHash "release_out\$zipName" -Algorithm SHA256).Hash.ToLower()
+          Set-Content -Path "release_out\SHA256SUMS.txt" -Encoding UTF8 -Value "$hash  $zipName"
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release_out/*.zip
+            release_out/SHA256SUMS.txt
+          generate_release_notes: true
+          body: |
+            ### Windows 免安装完整套件 / Portable Windows Suite (x64)
+            下载并完整解压 **`neat-keeper-${{ github.ref_name }}-windows-x64.zip`**（保留整个 `neat-keeper` 文件夹结构），无需安装 Python：
+            - **`neat-keeper-gui.exe`**：双击打开桌面图形控制面板（工作台、大文件雷达、重复文件与深度清理）。
+            - **`neat-keeper-tray.exe`**：双击后台运行系统托盘守护（默认预览监听）。
+            - **`neat-keeper.exe`**：命令行与交互式 Textual 终端面板（`neat-keeper.exe ui`）。
+
+            Download and extract **`neat-keeper-${{ github.ref_name }}-windows-x64.zip`** (keep all files inside the `neat-keeper` directory together)—no Python required:
+            - **`neat-keeper-gui.exe`** — Desktop control panel (WebView2).
+            - **`neat-keeper-tray.exe`** — System tray watcher (defaults to safe preview mode).
+            - **`neat-keeper.exe`** — CLI & interactive Textual TUI (`neat-keeper.exe ui`).
