@@ -41,6 +41,13 @@ from .scan import (
 )
 from .service import idle_watch, serve, start_background, stop_watch
 
+for _stream in (sys.stdout, sys.stderr):
+    if _stream is not None and hasattr(_stream, "reconfigure"):
+        try:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+        except (OSError, ValueError):
+            pass
+
 app = typer.Typer(
     name="neat-keeper", help="预览、整理和清理本地文件。", add_completion=False
 )
